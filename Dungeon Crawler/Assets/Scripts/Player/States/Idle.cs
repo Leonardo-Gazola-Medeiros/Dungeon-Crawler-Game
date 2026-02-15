@@ -30,6 +30,19 @@ public class Idle : State {
             controller.stateMachine.ChangeState(controller.walkingState);
             return;
         }
+
+        //Switch to Attack
+        if(controller.AttemptToAttack())
+        {
+            return;
+        }
+
+        //Switch to Defend
+        if(controller.isDefending)
+        {
+            controller.stateMachine.ChangeState(controller.defendState);
+            return;
+        }   
     }
 
     public override void LateUpdate() {

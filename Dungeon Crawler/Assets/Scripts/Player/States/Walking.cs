@@ -30,6 +30,19 @@ public class Walking : State {
             controller.stateMachine.ChangeState(controller.idleState);
             return;
         }
+
+        //Switch to Attack
+        if(controller.AttemptToAttack())
+        {
+            return;
+        }
+
+        //Switch to Defend
+        if(controller.isDefending)
+        {
+            controller.stateMachine.ChangeState(controller.defendState);
+            return;
+        }   
     }
 
     public override void LateUpdate() {
@@ -42,6 +55,7 @@ public class Walking : State {
         // Create vector
         Vector3 walkVector = new Vector3(controller.movementVector.x, 0, controller.movementVector.y);
         walkVector = controller.GetForward() * walkVector;
+        walkVector = Vector3.ProjectOnPlane(walkVector, controller.slopeNormal);
         walkVector *= controller.movementSpeed;
 
         // Apply input to character
